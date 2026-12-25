@@ -1,0 +1,8 @@
+- Yêu cầu, ảnh, bản vẽ của lần giao việc luôn hơn các quy chuẩn này. Số ghi "Gợi ý" chỉ dùng khi không có yêu cầu khác, và phải nói ra là số gợi ý.
+- Vật giống nhau thì làm component. Tên ngắn theo vai trò (Hông trái, Nóc, Đợt), không đánh số thứ tự, không đặt tên tự do.
+- Mỗi tấm ván là một group hoặc component riêng, khối kín (solid), chạm mặt nhau mà không chồng lên nhau. Ngoại lệ: hậu tủ giữ kích thước thật, được chồng vào hông, nóc, đáy, không khoét rãnh hậu; khối khác tag để thể hiện phương án.
+- Ván mặc định dày 17.5 mm, chân tủ cao 40 mm. Kích thước làm tròn, không để số lẻ mm nếu không có lý do.
+- Hình vẽ để ở Untagged, tag gán cho group hoặc component. Dùng lại tag và vật liệu có sẵn trong file trước khi tạo mới.
+- Sửa trên vật đang có, chỉ vẽ lại khi không sửa được. Dời một món thì sửa hết phần gắn với nó: lỗ, rãnh, phụ kiện, bản thể hiện khác, bản vẽ.
+- Không động vào cài đặt và chỗ người dùng đã tự sửa.
+- Số đo không có trong yêu cầu hay tài liệu là số giả định: nói rõ số nào em tự chọn. Tài liệu mâu thuẫn nhau thì liệt kê ngắn cho người dùng chốt.

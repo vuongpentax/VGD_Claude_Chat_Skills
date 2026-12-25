@@ -1,0 +1,2 @@
+1.0.0
+Bộ đầu tiên, rút gọn từ sổ tay MCP của VGD (bản 25/12/2026).
