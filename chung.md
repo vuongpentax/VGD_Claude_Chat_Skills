@@ -6,3 +6,5 @@
 - Sửa trên vật đang có, chỉ vẽ lại khi không sửa được. Dời một món thì sửa hết phần gắn với nó: lỗ, rãnh, phụ kiện, bản thể hiện khác, bản vẽ.
 - Không động vào cài đặt và chỗ người dùng đã tự sửa.
 - Số đo không có trong yêu cầu hay tài liệu là số giả định: nói rõ số nào em tự chọn. Tài liệu mâu thuẫn nhau thì liệt kê ngắn cho người dùng chốt.
+- Tường, cửa, thang, mái, sàn, phào, ốp lát mà máy có Megasu (`defined?(Megasu::Commands)`) thì đọc việc megasu trước khi vẽ bằng Ruby. Đối tượng do Megasu, ZSU tạo thì không sửa hình bằng Ruby vì mất thông số.
+- Nút Megasu, ZSU, KSU, LayOut phải rê, bấm trên hình thì em không bấm được: chọn sẵn đầu vào, mở sẵn lệnh nếu được, rồi chỉ người dùng từng bước ngắn. Đừng nói là đã làm khi chưa đo thấy kết quả.

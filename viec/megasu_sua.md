@@ -1,0 +1,82 @@
+# Megasu: dời, chép, mảng, uốn, phào, dập hình
+> Dùng khi: cần mã lệnh hoặc cách bấm lệnh dời, xoay, đối xứng, mảng, rải, uốn, quét tiết diện của Megasu
+
+Đọc megasu trước để biết cách gọi. Ngoặc vuông là thứ phải chọn trước. Dời, xoay, chép vài món đơn giản thì `run_ruby` nhanh và chắc số hơn.
+
+## Cách bấm đáng nhớ
+- Move: kéo trục để dời, bấm cung để xoay; Ctrl kèm mũi tên là xoay bản sao; Alt khi kéo là bỏ bắt điểm.
+- Scale: Each hoặc Together; Ctrl co bản sao; gõ `1000mm, 1, 1`.
+- Mirror: Shift khoá trục, mũi tên chọn X Y Z, Ctrl tạo bản sao; giữ bản gốc rồi gõ `*5`, `/5`. Symmetry đối xứng có hàn nối.
+- Stretch kéo theo khung chọn, giữ lỗ cửa trên tường. Component dùng chung thì đổi mọi bản. Ván ZSU thì dùng Co kéo của ZSU.
+- Scatter: Tab đổi rải, lưới, xếp khít; ô số chỉ nhận Spacing hoặc Gap, còn lại kéo thanh trượt; Alt xáo lại; cọ rải thì Ctrl để xoá.
+- Path Array có khoảng lùi hai đầu. Smart Array lặp tiếp từ hai bản đầu.
+- Random Transform: gõ khoảng như `0.8,1.2`, chọn World hoặc Local.
+- Sweep Along Path (tab Tools, nhóm Profile) là lệnh cho len chân tường, phào một tiết diện: góc tự vát, sửa sau bằng Edit Profile, Edit Path. Bằng Ruby: người dùng chọn tiết diện trong nút Profile trước, em chọn các cạnh đường dẫn rồi chạy `profile_along_path`, dựng ngay theo cạnh đang chọn. `sweep_profile` thì phải bấm từng điểm.
+- Stamp Shape dập nổi, chìm, khoét: Depth, Gap, Margin; Shift hoặc Alt bật Group.
+- Bend to Arc, Bend to Surface chỉ đổi hình để xem. Uốn ván để sản xuất thì dùng Uốn cong của ZSU.
+
+## Mã lệnh tab Tools
+- `move` Dời: Dời, xoay và co giãn vùng chọn bằng một gizmo: kéo trục, ô vuông ở góc hoặc tâm để dời.
+- `move_to_origin` [vật] Dời về gốc tọa độ: Dời vùng chọn để tâm khung bao nằm đúng gốc tọa độ của trục vẽ.
+- `nudge` Nhích: Nhích vùng chọn từng bước cố định theo trục vẽ bằng phím mũi tên.
+- `arrange` [2 vật] Sắp xếp: Sắp xếp group và component đã chọn thành hàng và cột với khe hở đều.
+- `distribute` [2 vật] Dàn đều: Dàn đều group và component dọc một trục.
+- `exploded_view` [vật] Bung rời: Bung các phần bên trong một group theo X, Y và Z bằng thanh trượt, các phần dời ngay trên model.
+- `place_on_face` Đặt lên mặt: Đặt vùng chọn, hoặc group hay component vừa bấm, lên mặt được bấm sau đó.
+- `place_by_brush` Đặt bằng cọ: Đặt các bản sao ngẫu nhiên của vùng chọn theo nét cọ kéo trên mặt, mỗi bản đứng trên bề mặt.
+- `gravity` Trọng lực: Thả group và component thẳng xuống mặt bên dưới, hoặc nâng lên tới khi chạm mặt bên trên.
+- `geometry_gravity` Trọng lực hình học: Thả đỉnh, cạnh và mặt trong ngữ cảnh đang mở thẳng xuống mặt bên dưới.
+- `mate_faces` Áp mặt: Áp mặt vừa bấm của một vật sát vào mặt của vật khác, tự xoay khi cần.
+- `lattice_deform` Biến dạng lưới: Biến dạng group, component hoặc hình học bằng cách dời điểm của lưới 2 tới 4 điểm bao quanh vật.
+- `spline_lattice` Lưới spline: Biến dạng group, component hoặc hình học bằng lưới tới 16 điểm mỗi trục.
+- `attractor_transform` [group] Biến đổi theo điểm hút: Xoay, co giãn và dời từng vật cùng lúc theo mức thay đổi tùy khoảng cách tới một hay nhiều điểm hút, hoặc dọc một đường dẫn lấy từ cạnh hay đường cong: đầu gần không đổi, đầu xa đổi đủ mức.
+- `attractor_rotate` [group] Xoay theo điểm hút: Xoay từng vật một góc thay đổi tùy khoảng cách tới một hay nhiều điểm hút.
+- `attractor_scale` [group] Co giãn theo điểm hút: Co giãn từng vật theo hệ số thay đổi tùy khoảng cách tới một hay nhiều điểm hút.
+- `attractor_move` [group] Dời theo điểm hút: Dời từng vật một khoảng thay đổi tùy khoảng cách tới một hay nhiều điểm hút.
+- `random_transform` [vật] Biến đổi ngẫu nhiên: Xoay, co giãn và dời cùng lúc từng vật đã chọn theo lượng ngẫu nhiên.
+- `random_rotate` [vật] Xoay ngẫu nhiên: Xoay từng vật đã chọn các góc ngẫu nhiên quanh trục X, Y, Z riêng của vật.
+- `random_scale` [vật] Co giãn ngẫu nhiên: Co giãn từng vật đã chọn theo hệ số ngẫu nhiên trong giới hạn đã đặt.
+- `random_move` [vật] Dời ngẫu nhiên: Dời từng vật đã chọn một khoảng ngẫu nhiên theo trục toàn cục hoặc trục cục bộ của từng vật.
+- `align` Căn: Căn vùng chọn bằng phím mũi tên: trái, phải, lên hoặc xuống theo màn hình.
+- `align_by_points` [vật] Căn theo điểm: Căn vùng chọn bằng cách khớp 1 tới 3 điểm nguồn với điểm đích, có thể kèm co giãn.
+- `mirror` Đối xứng: Đối xứng vùng chọn qua một mặt, qua mặt phẳng vuông góc với một cạnh.
+- `mirror_3_points` Đối xứng 3 điểm: Đối xứng vùng chọn qua mặt phẳng đi qua 3 điểm bấm, giữ hoặc thay bản gốc.
+- `rotate` Xoay: Xoay vùng chọn bằng phím mũi tên, mỗi lần nhấn đúng góc trong ô Measurements.
+- `reset_rotation` [group] Đặt lại góc xoay: Đặt lại góc xoay của group và component theo trục của ngữ cảnh đang mở, giữ vị trí và tỉ lệ.
+- `scale` [group] Co giãn: Co giãn group và component bằng gizmo, từng vật quanh tâm đáy riêng hoặc cả khối.
+- `reset_scale` [group] Đặt lại tỉ lệ: Đặt lại tỉ lệ của group và component về 1, giữ vị trí và góc xoay.
+- `stretch` Kéo giãn: Kéo giãn hình bằng cách chỉ dời các đỉnh nằm trong khung quét, kể cả trong group ở mọi cấp lồng.
+- `taper` Vuốt côn: Vuốt côn vật bằng cách kéo một núm trên khung bao để đổi cỡ riêng phía đó.
+- `twist` Xoắn: Xoắn vật quanh một trục, góc xoắn rải đều dọc chiều dài vật.
+- `shear` [vật] Xiên: Xiên vật để mặt trên trượt song song với đáy theo một góc hoặc một khoảng cách.
+- `bend_to_arc` Uốn cung: Uốn vật thẳng quanh một trục thành cung theo góc hoặc bán kính.
+- `bend_on_path` Uốn theo đường: Uốn group hoặc component thẳng theo đường dẫn gồm các cạnh, giữ vật thẳng đứng trên đường dốc.
+- `bend_to_surface` [vật] Uốn theo mặt: Uốn vật đã chọn từ một chữ nhật tham chiếu phẳng lên mặt cong lưới tứ giác để vật bám theo mặt.
+- `repeat_step` Lặp bước: Lặp lại phần dời, xoay và co giãn giữa 2 bản sao vừa bấm của một group hoặc component N lần.
+- `copy_multiple` Chép nhiều: Chép vùng chọn từ một điểm gốc tới nhiều điểm bấm.
+- `scatter` [mặt] Rải: Chép một group hoặc component lên các mặt đã chọn thành group sửa được sau trong Entity Info.
+- `grid_array` [vật] Mảng lưới: Chép vùng chọn thành lưới 2D trên mặt phẳng XY của trục vẽ hoặc trên mặt vừa bấm, xem trước.
+- `polar_array` [vật] Mảng tròn: Chép vùng chọn quanh tâm vừa bấm, theo trọn vòng hoặc theo cung.
+- `path_array` [vật] Mảng theo đường: Chép một group hoặc component dọc từng chuỗi cạnh hay viền mặt đã chọn.
+- `copy_relative` Chép tương đối: Chép một vật nguồn lên từng đích đã chọn, giữ vị trí tương đối với một vật tham chiếu.
+- `copy_to_instances` Chép lên bản sao: Chép một vật nguồn lên mọi bản sao của component tham chiếu, giữ vị trí tương đối.
+- `pattern_tile` [mặt] Ô lặp: Tạo ô lặp nhỏ nhất của một mặt đục lỗ thành component có chiều dày.
+- `pattern_guides` [mặt] Đường dựng ô lặp: Tạo đường dựng quanh ô lặp nhỏ nhất giữa các lỗ của một mặt.
+- `stamp_profile` Hình dập: Hiện hình mẫu của Dập hình.
+- `pick_stamp_profile` Lấy hình dập: Lấy một mặt phẳng, hoặc đường viền phẳng lớn nhất của một group hay component.
+- `stamp_shape` Dập hình: Dập hình mẫu ở Hình dập lên mặt phẳng hoặc mặt cong theo một chiều sâu: số dương làm nổi.
+- `stamp_array` Dập mảng: Dập lặp hình mẫu ở Hình dập lên mặt theo lưới thẳng hoặc so le, làm nổi.
+- `create_stamp_profile` Tạo hình dập: Lưu một mặt phẳng, hoặc đường viền phẳng lớn nhất của một group hay component.
+- `edit_stamp` Sửa dập: Sửa lỗ, núm hoặc dấu in do Dập hình tạo, hoặc hình của Dập mảng.
+- `replace_stamp` Thay hình dập: Thay hình của từng dấu dập bấm vào, kể cả trong group, bằng hình dập đang dùng.
+- `replace_all_stamps` Thay hình dập hàng loạt: Bấm một dấu dập hoặc Dập mảng: mọi dấu dập và Dập mảng cùng hình, cùng cỡ, kể cả trong group.
+- `profile` Tiết diện: Hiện tiết diện đang dùng cùng điểm neo.
+- `pick_profile` Lấy tiết diện: Lấy tiết diện của một thanh tiết diện, hoặc một mặt phẳng theo đúng kích thước thật.
+- `sweep_profile` Quét tiết diện: Quét tiết diện đang dùng theo các điểm bấm của đường dẫn thành thanh, có xem trước trực tiếp.
+- `profile_along_path` Tiết diện theo đường: Dựng ngay tiết diện đang dùng dọc các cạnh chọn sẵn, chưa chọn gì thì dọc chuỗi cạnh vừa bấm.
+- `revolve` Tiện: Tiện tiết diện đang dùng thành khối tròn xoay quanh trục qua điểm neo, rồi bấm để đặt khối.
+- `create_profile` Tạo tiết diện: Lưu một mặt phẳng, có thể có lỗ, hoặc tiết diện của một thanh thành tiết diện mới trong thư mục Saved, hỏi tên rồi đặt làm tiết diện đang dùng.
+- `edit_profile` Sửa tiết diện: Mở tiết diện của thanh thành group phẳng ở đầu thanh rồi bật công cụ Line.
+- `edit_path` Sửa đường dẫn: Mở đường dẫn của thanh, gồm cả các thanh cùng tiết diện nối đầu đuôi với nó.
+- `replace_profile` Thay tiết diện: Thay tiết diện của từng thanh bấm vào, kể cả trong group.
+- `replace_all_profiles` Thay tiết diện hàng loạt: Bấm một thanh: mọi thanh cùng tiết diện trong model, ở mọi cấp lồng.

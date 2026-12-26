@@ -1,7 +1,7 @@
 # Tủ, kệ, đồ gỗ công nghiệp
 > Dùng khi: dựng hoặc sửa tủ, kệ, bàn, giường, vách gỗ
 
-Đọc thêm dung_hinh cho cách dựng và cách kiểm.
+Đọc thêm dung_hinh cho cách dựng và cách kiểm. Tủ cần đem đi khoan, dán cạnh, cắt CNC thì đọc zsu, ksu.
 
 ## Hỏi trước, gom một lần
 1. Rộng, sâu, cao; loại tủ; số khoang, cánh, ngăn kéo.
@@ -23,4 +23,4 @@
 2. Vân cùng hướng trong một bộ, xem vat_lieu_scene.
 
 ## Giới hạn
-Khung chat không có công cụ xếp ván cắt, dán cạnh, khoan bản lề hay xuất tệp cho máy CNC. Cần thì nói rõ và để người dùng làm bằng plugin tủ (ZSU, KSU). Ván do ZSU tạo thì không sửa bằng Ruby.
+Ván dựng ở đây chỉ có hình, không có dữ liệu khoan, dán cạnh, liên kết. Cần sản xuất thì nói rõ và chỉ người dùng làm bằng ZSU, KSU.

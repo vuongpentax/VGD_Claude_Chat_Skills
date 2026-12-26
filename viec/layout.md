@@ -13,6 +13,10 @@
 - Đặt nhãn, kích thước đúng chỗ bằng viewport.model_to_paper_point(điểm 3D), không ước lượng.
 - Thay chữ làm mất cỡ chữ và font: giữ style trước, gán lại sau.
 - Tỉ lệ chỉ đặt được khi perspective = false; 1:50 là 1.0 / 50.
+- Hướng nhìn: `view.view = Layout::SketchUpModel::TOP_VIEW` (FRONT_VIEW, ISO_VIEW). Khung bị người dùng chỉnh tay thì `camera_modified?`, `layers_modified?`, `style_modified?` là true; `reset_camera` đưa về đúng scene.
+- Kích thước: `Layout::LinearDimension.new(điểm đầu, điểm cuối, khoảng cách)`. Bảng: `Layout::Table.new(Bounds2d, số hàng, số cột)`, `table[hàng, cột].data = FormattedText`; `size_to_fit` có từ 2027.
+- Mẫu có sẵn: `Layout::Document.new(đường dẫn mẫu)`. Mở file cho người dùng xem: `Sketchup.send_to_layout(đường dẫn)`.
+- Ruby làm trên tệp, không thấy cửa sổ LayOut đang mở. Căn bằng mắt, kéo nhãn, Draw Mode: chỉ người dùng theo layout_thao_tac.
 
 ## Dựng trang
 ```ruby
@@ -31,7 +35,8 @@ doc.save(đường dẫn mới)
 ## Xuất PDF nét
 - Đặt page_info.output_resolution và image_output_resolution = Layout::PageInfo::RESOLUTION_HIGH.
 - Mỗi khung hình (cả khung nằm trong group): render_mode = Layout::SketchUpModel::HYBRID_RENDER rồi gọi render. Thiếu render thì PDF mất nét viền.
-- doc.export(tên mới .pdf, compress_images: false). start_page đếm từ 0. Xem nhanh thì xuất .png, dpi: 50.
+- doc.export(tên mới .pdf, compress_images: false). start_page đếm từ 0; `page_range: "1,3-5"` có từ 2024. Xem nhanh thì xuất .png, dpi: 50. PNG có nền trong suốt, xem trên nền tối sẽ thấy đen.
+- Hình trong PDF bị rỗ là đang ở Medium hoặc có nén ảnh.
 - Hatch mặt cắt (SketchUp 2027) không ra khi xuất bằng Ruby: nhờ người dùng xuất từ cửa sổ LayOut.
 - File vẫn hiện hình cũ: file .layout giữ bản model nhúng cũ, nhờ người dùng mở Document Setup > References > Update.
 

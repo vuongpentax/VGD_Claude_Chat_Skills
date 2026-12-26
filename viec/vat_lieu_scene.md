@@ -6,8 +6,9 @@
 2. Xem ảnh vật liệu để biết vân chạy ngang hay dọc trên ảnh. Mặc định vân chạy theo cạnh dài của tấm.
 3. Các tấm cùng một dải, cùng một bộ thì cùng một hướng vân. Mặt đứng của dải viền để vân ngang.
 4. Sửa hoặc dựng lại hình xong thì căn lại vân ngay, làm đủ cho các bản sao.
-5. Xoay vân trên một mặt: `face.position_material(material, [điểm, uv, điểm, uv, ...], true)`, rồi đo lại bằng `face.get_UVHelper`.
-6. Vật liệu tạm tự thêm để phân biệt thì xoá khi xong.
+5. Máy có Megasu: `align_texture_along_height`, `align_texture_along_width`, `rotate_texture_90` căn và xoay vân cả nhóm rất nhanh, xem megasu_nhom_vat_lieu.
+6. Xoay vân trên một mặt: `face.position_material(material, [điểm, uv, điểm, uv, ...], true)`, rồi đo lại bằng `face.get_UVHelper`.
+7. Vật liệu tạm tự thêm để phân biệt thì xoá khi xong.
 
 ## Hatch mặt cắt (SketchUp 2027)
 1. Mặc định gắn vào vật liệu đang dùng, không tạo vật liệu mới chỉ để làm hatch. Tên hatch đặt theo vật liệu. Gỗ dùng vân gỗ, kim loại dùng gạch chéo.

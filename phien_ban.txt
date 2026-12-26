@@ -1,2 +1,3 @@
-1.0.0
-Bộ đầu tiên, rút gọn từ sổ tay MCP của VGD (bản 25/12/2026).
+1.1.0
+Thêm 17 việc từ sổ tay MCP của VGD (bản 26/12/2026): chọn lệnh theo việc, Megasu kèm mã lệnh, ZSU, KSU, phím và bảng SketchUp, thao tác LayOut.
+Bổ sung 7 việc cũ: công trình, đồ gỗ, hồ sơ, lắp ráp, LayOut, vật liệu, dựng hình.

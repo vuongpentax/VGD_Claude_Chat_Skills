@@ -1,0 +1,107 @@
+# Megasu: group, component, trục, vật liệu, vân
+> Dùng khi: cần mã lệnh hoặc cách bấm lệnh gom nhóm, đặt trục, thay component, tô, trải vân của Megasu
+
+Đọc megasu trước để biết cách gọi. Ngoặc vuông là thứ phải chọn trước. Quy ước vân và hatch nằm ở vat_lieu_scene.
+
+## Cách bấm đáng nhớ
+- Group from Edges, Group from Faces chạy xong thì các group mới được chọn sẵn, đọc `model.selection` là có.
+- Match Axes, Match Origin lấy trục, gốc theo vật được bấm (thay cho chép, dán trục từ 1.7.4, chưa biết mã).
+- Căn vân theo cạnh dài nhất của từng mặt, đúng cỡ thật, ở mọi cấp lồng: Along Longest Edges (mã cũ `align_texture`); theo chiều rộng, chiều cao của ảnh thì `align_texture_along_width`, `align_texture_along_height`. Đây là cách nhanh nhất để vân chạy dọc tấm.
+- Xoay vân 90 độ trên đúng mặt đang chọn: `rotate_texture_90`.
+- Trải vân: mặt phẳng dùng Planar Mapping, mũi tên chọn trục; hộp dùng Box Mapping; mặt cong liền vân dùng Unwrap hoặc Surface Mapping; theo đường dẫn dùng Path Mapping. Các lệnh này bỏ qua vật bị khoá.
+- Adjust Texture kéo, xoay, phóng vân tại chỗ; giữ Alt để đặt gốc.
+- Chưa biết mã, người dùng bấm nút: Unwrap, Camera Mapping, Follow Mapping.
+
+## Mã lệnh tab Component
+- `group_from_edges` [cạnh] Group từ cạnh: Biến mỗi cạnh đã chọn thành một group riêng tại chỗ, cả curve thành một group.
+- `group_from_faces` [mặt] Group từ mặt: Biến mỗi mặt đã chọn thành một group riêng tại chỗ.
+- `group_from_cluster` Group từ cụm: Gom từng cụm cạnh và mặt liền nhau trong vùng chọn hoặc ngữ cảnh đang mở thành group.
+- `group_from_component` Group từ component: Đổi component đã chọn thành group, giữ vị trí, vật liệu, tag và tên.
+- `group_from_nested` Group từ vật lồng: Phá vùng chọn ở mọi cấp lồng rồi gom lại từng cụm hình liền thành group.
+- `explode` [group] Phá: Phá group, component và ảnh đã chọn một cấp, giống lệnh Explode của SketchUp.
+- `explode_inside` [group] Phá bên trong: Phá mọi group và component lồng bên trong vùng chọn, giữ lại vỏ ngoài.
+- `explode_deep` [group] Phá sâu: Phá group và component đã chọn ở mọi cấp lồng.
+- `make_unique` Tách riêng: Tách riêng từng bản sao đã chọn thành định nghĩa riêng.
+- `make_unique_deep` Tách riêng sâu: Tách riêng các bản sao đã chọn ở mọi cấp lồng.
+- `component_from_points` [vật] Component từ điểm: Đặt bản sao của group hoặc component đã chọn lên mỗi điểm dựng đã chọn, theo tâm đáy khung bao.
+- `component_from_edges` [vật] Component từ cạnh: Đặt bản sao của group hoặc component đã chọn dọc theo mỗi cạnh đã chọn.
+- `component_from_faces` [vật] Component từ mặt: Biến mỗi mặt đã chọn thành một component, mặt giống nhau dùng chung định nghĩa.
+- `component_from_group` Component từ group: Đổi group đã chọn thành component.
+- `component_from_similar` Component từ vật giống: Gộp các vật giống hệt nhau thành một định nghĩa dùng chung, kể cả bản đã xoay hoặc lấy đối xứng.
+- `replace_component` Thay: Thay vùng chọn bằng bản sao của vật nguồn đã bấm, giữ vị trí, góc xoay, tag và vật liệu.
+- `replace_all_instances` Thay mọi bản sao: Thay mọi bản sao của định nghĩa đích bằng định nghĩa của vật mẫu đã bấm.
+- `clean` [group] Làm sạch: Làm sạch group và component đã chọn trong một bước.
+- `purge_containers` [group] Dọn vỏ chứa: Phá các group vỏ chứa không có hình học riêng, giữ lại mọi group và component bên trong.
+- `bake_transform` [group] Chốt biến đổi: Chốt tỉ lệ và phần lật của group và component đã chọn vào định nghĩa.
+- `move_to_group` [vật] Dời vào group: Dời vùng chọn vào group hoặc component đã bấm ở bất kỳ cấp lồng nào, giữ nguyên vị trí.
+- `move_out` [vật] Dời ra: Dời vùng chọn ra khỏi group đang mở sang ngữ cảnh cha, giữ nguyên vị trí.
+- `copy_out` [vật] Chép ra: Chép vùng chọn từ group đang mở ra ngữ cảnh cha, giữ nguyên vị trí.
+- `merge_groups` Gộp group: Gộp group và component đã chọn vào vật lớn nhất, giữ tên, trục và thuộc tính của vật đó.
+- `move_to_root` [vật] Dời ra ngoài cùng: Dời vùng chọn ra khỏi mọi group đang mở về cấp ngoài cùng, giữ nguyên vị trí.
+- `detach_to_group` [vật] Tách thành group: Tách vùng chọn khỏi group đang mở ra ngữ cảnh cha thành một group mới.
+- `set_axes` Đặt trục: Đặt trục cho group và component đã chọn như công cụ Axes của SketchUp.
+- `auto_axes` [group] Tự đặt trục: Tự đặt trục cho từng group hoặc component đã chọn theo mặt lớn nhất của nó.
+- `set_origin` Đặt gốc: Đặt gốc tọa độ của group và component đã chọn tại điểm bấm mà không dời hình học.
+- `middle_center_origin` [group] Gốc ở tâm giữa: Đặt gốc tọa độ của từng group hoặc component đã chọn tại tâm khung bao.
+- `bottom_center_origin` [group] Gốc ở tâm đáy: Đặt gốc tọa độ của từng group hoặc component đã chọn tại tâm đáy.
+- `current_model_origin` [group] Gốc ở gốc model: Dời gốc tọa độ của group và component đã chọn về gốc tọa độ model mà không dời hình học.
+- `reset_all` [group] Đặt lại tất cả: Đặt lại trục của group và component đã chọn theo trục model và dời gốc tọa độ về góc dưới bên trái, không dời hình học.
+- `copy_axes` [group] Chép trục (nay là Match Axes): Chép trục của group hoặc component đã chọn để dán lên vật khác.
+- `paste_axes` [group] Dán trục (nay là Match Axes): Dán trục đã chép lên group và component đã chọn mà không dời hình học.
+- `reset_component_axes` [group] Đặt lại trục: Đặt lại trục của group và component đã chọn theo trục model, giữ gốc tọa độ và hình học.
+- `copy_origin` [group] Chép gốc (nay là Match Origin): Chép gốc tọa độ của group hoặc component đã chọn để dán lên vật khác.
+- `paste_origin` [group] Dán gốc (nay là Match Origin): Dán gốc tọa độ đã chép lên group và component đã chọn mà không dời hình học.
+- `reset_origin` [group] Đặt lại gốc: Đặt lại gốc tọa độ của group và component đã chọn về góc dưới bên trái khung bao.
+- `explode_dynamic_components` Phá component động: Phá mọi component trong vùng chọn thành group thường.
+- `create_bounding_box` Tạo khung bao: Tạo khối hộp solid trùng khung bao của từng vật đã chọn, theo trục riêng của vật.
+- `create_bounding_edges` [vật] Tạo cạnh khung bao: Tạo 12 cạnh khung bao của từng vật đã chọn.
+- `proxy` Proxy: Đổi component đã chọn thành hộp nhẹ, hoặc trả về hình thật khi component đã là hộp.
+- `show_all_proxies` Hiện mọi proxy: Đổi mọi component có proxy sang hộp nhẹ.
+- `restore_all_proxies` Khôi phục mọi proxy: Khôi phục mọi proxy về hình thật.
+- `face_camera` [vật] Quay về camera: Bật tắt Always Face Camera cho component đã chọn.
+- `scale_handles` Núm co giãn: Hiện mọi núm co giãn trên group và component đã chọn hoặc đã bấm.
+- `simple_handles` [group] Núm đơn giản: Ẩn núm co giãn chéo và núm góc của component đã chọn, chỉ giữ núm X, Y và Z.
+
+## Mã lệnh tab Material
+- `create_material` Tạo vật liệu: Tạo vật liệu mới theo màu đã chọn, đặt làm vật liệu hiện hành rồi bật Paint Deep.
+- `replace_material` Thay: Thay một vật liệu bằng vật liệu khác trong vùng chọn hoặc cả model, ở mọi cấp lồng.
+- `isolate_material` [vật] Cô lập vật liệu: Chỉ hiện vật và mặt dùng vật liệu của vùng chọn.
+- `purge_material` Dọn vật liệu: Dọn vật liệu không còn dùng trong model.
+- `remove_material` Gỡ vật liệu: Gỡ vật liệu của mặt đã bấm khỏi model.
+- `merge` Gộp: Gộp vật liệu giống hệt nhau thành một, xem lại trong danh sách trước khi gộp.
+- `paint_deep` Tô sâu: Tô mọi mặt bên trong group hoặc component đã bấm ở mọi cấp lồng, hoặc tô mặt, cạnh đã bấm.
+- `bake_paint` [group] Chốt vật liệu: Chốt vật liệu của group và component đã chọn vào mặt chưa tô bên trong.
+- `unbake_paint` [group] Bỏ chốt vật liệu: Trả vật liệu đã chốt vào mặt về group và component đã chọn, các mặt đó trở lại không tô.
+- `unpaint` [vật] Bỏ vật liệu: Bỏ vật liệu riêng của vật đã chọn, giữ nguyên mọi thứ bên trong.
+- `unpaint_deep` [vật] Bỏ sâu: Bỏ vật liệu khỏi mặt, cạnh, group và component trong vùng chọn ở mọi cấp lồng.
+- `unpaint_faces` [vật] Bỏ ở mặt: Bỏ vật liệu của mặt và cạnh trong vùng chọn ở mọi cấp lồng, giữ vật liệu của group.
+- `unpaint_groups` [group] Bỏ ở group: Bỏ vật liệu của group và component trong vùng chọn ở mọi cấp lồng, giữ vật liệu của mặt.
+- `unpaint_back_faces` [vật] Bỏ ở mặt sau: Bỏ vật liệu mặt sau trong vùng chọn ở mọi cấp lồng, giữ vật liệu mặt trước.
+- `reverse_faces` [vật] Đảo mặt: Đảo mặt trước ra sau, kể cả mặt bên trong group và component đã chọn ở mọi cấp lồng.
+- `fix_reversed_faces` [vật] Sửa mặt bị đảo: Sửa mặt chỉ tô ở mặt sau, đưa vật liệu sang mặt trước mà vẻ ngoài không đổi.
+- `random_paint` [vật] Tô ngẫu nhiên: Tô từng mặt, group và component đã chọn bằng một vật liệu chọn ngẫu nhiên trong các vật liệu dùng gần nhất, từ 2 tới 6 vật liệu chỉnh bằng thanh trượt.
+- `random_shade` [vật] Tô sắc ngẫu nhiên: Tô từng mặt, group và component đã chọn bằng một sắc độ ngẫu nhiên của chính vật liệu đó.
+- `edit_texture` Sửa texture: Sửa texture của mặt đã bấm trong một bảng: độ sáng, tương phản, màu, độ nét.
+- `checker_map` [vật] Ô bàn cờ: Tạm thay vật liệu của vật đã chọn bằng ô bàn cờ để kiểm tra cách chiếu texture, bấm lần nữa.
+- `adjust_texture` Chỉnh texture: Dời, xoay và co giãn texture của mặt dưới con trỏ hoặc của vùng chọn bằng núm trên khung nhìn.
+- `fit_texture` Đặt vừa texture: Kéo giãn một ô ảnh texture cho khít từng mặt đã chọn, hoặc mặt đã bấm khi chưa chọn mặt nào.
+- `reset_uv` [vật] Đặt lại UV: Đặt lại UV của texture trên mặt đã chọn về mặc định, ở mọi cấp lồng.
+- `shuffle_texture` [vật] Xáo texture: Xáo texture trên từng mặt đã chọn bằng khoảng lệch ngẫu nhiên theo cả hai hướng.
+- `shuffle_texture_u` [vật] Xáo texture U: Xáo texture trên từng mặt đã chọn bằng khoảng lệch ngẫu nhiên theo chiều rộng ảnh.
+- `shuffle_texture_v` [vật] Xáo texture V: Xáo texture trên từng mặt đã chọn bằng khoảng lệch ngẫu nhiên theo chiều cao ảnh.
+- `rotate_texture` [vật] Xoay texture: Xoay texture trên mặt đã chọn bằng cách kéo vòng tròn quanh tâm vùng chọn.
+- `rotate_texture_45` [vật] Xoay texture 45: Xoay texture 45 độ ngược chiều kim đồng hồ trên mặt đã chọn, ở mọi cấp lồng.
+- `rotate_texture_n45` [vật] Xoay texture -45: Xoay texture 45 độ theo chiều kim đồng hồ trên mặt đã chọn, ở mọi cấp lồng.
+- `rotate_texture_90` [vật] Xoay texture 90: Xoay texture 90 độ ngược chiều kim đồng hồ trên mặt đã chọn, ở mọi cấp lồng.
+- `rotate_texture_n90` [vật] Xoay texture -90: Xoay texture 90 độ theo chiều kim đồng hồ trên mặt đã chọn, ở mọi cấp lồng.
+- `align_texture` [vật] Căn texture (nay là Along Longest Edges): Căn cạnh dài của texture theo cạnh dài nhất của từng mặt đã chọn, đúng kích thước thật.
+- `align_texture_along_width` [vật] Căn texture theo chiều rộng: Căn texture để chiều rộng chạy theo cạnh dài nhất của từng mặt đã chọn, đúng kích thước thật.
+- `align_texture_along_height` [vật] Căn texture theo chiều cao: Căn texture để chiều cao chạy theo cạnh dài nhất của từng mặt đã chọn, đúng kích thước thật.
+- `object_mapping` [vật] Texture theo vật: Chiếu texture kiểu hộp, trụ hay cầu lên từng vật đã chọn, tự chọn theo hình dáng của vật.
+- `box_mapping` [vật] Texture hộp: Chiếu texture theo kiểu hộp lên mọi mặt của vật đã chọn, đúng kích thước thật.
+- `cylinder_mapping` [vật] Texture trụ: Chiếu texture theo kiểu trụ quanh trục của từng vật đã chọn, tự tìm trục.
+- `sphere_mapping` [vật] Texture cầu: Chiếu texture theo kiểu cầu quanh vật đã chọn.
+- `planar_mapping` Texture phẳng: Chiếu texture lên mặt đã chọn từ mặt phẳng đã bấm, từ camera hoặc theo một trục.
+- `surface_mapping` Texture mặt cong: Trải texture lên mặt cong từ mặt đã bấm, liền mạch và không bị kéo giãn.
+- `quad_mapping` Texture lưới: Trải texture theo hàng và cột của lưới tứ giác như vòm hay loft.
+- `path_mapping` Texture theo đường: Trải texture dọc theo đường dẫn trên mặt bất kỳ, như đường đi.

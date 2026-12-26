@@ -1,0 +1,91 @@
+# Megasu: sửa khối, mặt, cạnh, lưới
+> Dùng khi: cần mã lệnh hoặc cách bấm lệnh đẩy kéo, bo cạnh, cộng trừ khối, offset, làm mượt, chia lưới
+
+Đọc megasu trước để biết cách gọi. Ngoặc vuông là thứ phải chọn trước. Không dùng nhóm lệnh này lên đối tượng Megasu có thông số hay ván ZSU.
+
+## Cách bấm đáng nhớ
+- Push Pull: bấm đúp lặp khoảng vừa dùng; đẩy xuyên khối là khoét lỗ; Ctrl giữ mặt gốc.
+- Cộng trừ khối cần khối kín. Subtract, Trim: bấm khối cần cắt (Ctrl bấm nhiều khối) rồi bấm khối cắt. Subtract mất khối cắt, Trim giữ lại. Từ 1.9.1 Trim giữ Shift để cắt theo mặt. Hai khối cong cắt nhau thì cần bản 1.9.2 trở lên. Ra sai thì thử Solid Tools của SketchUp.
+- Round Corner (mã cũ `round_edges`) bo, vát, soi cạnh khối: Shift chọn mặt, Ctrl chọn nhiều cạnh; muốn bo cả khối thì chọn group trước. Fillet Corner là bo góc giữa hai nét.
+- Offset: bấm đúp lặp khoảng; chế độ Miter giữ góc nhọn.
+- Smooth bấm thẳng vào cạnh, mặt là làm ngay; với group thì Enter, gõ góc 30, Enter.
+- Subdivide Mesh, Smooth Mesh, Relax Mesh: lưới tới 100.000 đỉnh; Esc huỷ khi lâu.
+- Slice Evenly có chế độ Sheets để cắt thành tấm. Unroll Faces trải phẳng mặt cong để cắt; cần liền vân thì Unwrap.
+- Purge Coplanar Edges dùng bản 1.5.5 trở lên, bản cũ từng đục lỗ mặt cong.
+- Quick Purge (mã cũ `model_purge`) dọn component, tag, vật liệu, style không dùng rồi sửa lỗi file. Chỉ chạy khi người dùng nhờ dọn.
+- Chưa biết mã, người dùng bấm nút: Fill Gap (lấp khoảng trống giữa các khối), Heal Faces, Heal Holes, Heal Corners, Retopology, Quadrangulate, Draw Grid, Optimize Model.
+
+## Mã lệnh tab Geometry
+- `edit_vertices` Sửa đỉnh: Dời, xoay và co giãn đỉnh bằng gizmo có vùng ảnh hưởng mềm cho hình hữu cơ.
+- `merge_vertices` Gộp đỉnh: Gộp hai đỉnh được bấm thành một, tại đỉnh thứ hai hay tại trung điểm của chúng.
+- `round_coordinates` [vật] Làm tròn tọa độ: Làm tròn tọa độ đỉnh về bội số gần nhất của một bước như 1 mm, xem trước rồi nhấn Enter.
+- `delete_vertex` Xóa đỉnh: Xóa đỉnh được bấm, kể cả trong group, rồi nối các đỉnh kề để cạnh và mặt vẫn khép kín.
+- `offset` Offset: Offset mặt và cạnh như công cụ Offset của SketchUp, có nhiều vòng.
+- `offset_single_edge` Offset một cạnh: Offset cạnh được bấm ngang qua mặt chứa cạnh đó theo khoảng cách gõ vào, cắt gọn theo viền mặt.
+- `offset_loop` Offset vòng: Offset bản sao của vòng cạnh dưới con trỏ dọc theo dải tứ giác, theo khoảng cách kéo hay gõ vào.
+- `surfaces_offset` Offset trên mặt: Offset viền một vùng trên mặt cong vào trong hay ra ngoài, dọc theo mặt.
+- `fillet_corner` Bo góc: Bo góc giữa 2 cạnh, kể cả khi hai cạnh không chạm nhau, hay mọi góc của các mặt.
+- `chamfer_corner` Vát góc: Vát góc giữa 2 cạnh, kể cả khi hai cạnh không chạm nhau, hay mọi góc của các mặt.
+- `extend_and_trim` Kéo dài và xén: Kéo dài cạnh tới viền kế tiếp, hay xén cạnh giữa 2 giao điểm.
+- `connect_edges` Nối cạnh: Nối các cạnh đã chọn hay đã bấm của lưới tứ giác bằng vòng cạnh mới chạy ngang qua các tứ giác.
+- `insert_loop` Chèn vòng: Chèn vòng cạnh ngang qua lưới tứ giác tại cạnh dưới con trỏ, hay xóa một vòng.
+- `purge_edges` Dọn cạnh: Dọn cạnh rời và mọi cạnh giữa hai mặt đồng phẳng trong một bước.
+- `purge_stray` Dọn cạnh rời: Dọn cạnh không giáp mặt nào.
+- `purge_coplanar` Dọn cạnh đồng phẳng: Dọn mọi cạnh nằm giữa hai mặt đồng phẳng, bất kể vật liệu.
+- `purge_triangle` Dọn tam giác (nay là Quadrangulate): Dọn cạnh chéo chia tứ giác phẳng thành hai tam giác, để mỗi tứ giác trở lại thành một mặt.
+- `doodle_edges` [cạnh] Vẽ nguệch ngoạc: Vẽ nguệch ngoạc cạnh thành mây, bụi cây, sóng, răng cưa, gai, giấy xé hay lông, xem trước.
+- `revert_doodle` [cạnh] Hoàn nguyên nét gốc: Hoàn nguyên nét nguệch ngoạc về nét gốc, giữ mặt và vật liệu.
+- `square_to_axes` [cạnh] Nắn theo trục: Nắn các cạnh đã chọn hơi lệch trục về đúng hướng X, Y hay Z.
+- `straighten_edges` [cạnh] Nắn thẳng cạnh: Nắn chuỗi cạnh gần thẳng thành một đường thẳng nối hai đầu.
+- `weld_edges` [vật] Hàn cạnh: Hàn từng chuỗi cạnh liền nhau trong vùng chọn thành một đường cong.
+- `weld_to_arcs` [vật] Hàn thành cung: Đổi chuỗi cạnh nằm trên đường tròn thành cung, đường tròn hay đa giác thật có bán kính sửa được.
+- `rebuild_curves` [cạnh] Dựng lại đường cong: Dựng lại đường cong và chuỗi cạnh thành các đoạn đều theo số đoạn hay chiều dài đoạn, xem trước.
+- `simplify_curves` [cạnh] Rút gọn đường cong: Rút gọn đường cong và chuỗi cạnh dày đỉnh theo góc hay dung sai, xem trước rồi nhấn Enter.
+- `smooth_curves` [cạnh] Làm mượt đường cong: Làm mượt từng chuỗi cạnh gãy khúc thành spline nằm trong đường gốc hay đi qua các đỉnh của đường gốc, xem trước rồi nhấn Enter.
+- `push_pull` Đẩy kéo: Đẩy hay kéo mặt ở mọi cấp lồng, tự chọn cách theo thứ dưới con trỏ: mặt đơn đẩy.
+- `vector_push_pull` Đẩy kéo theo vectơ: Đẩy hay kéo mặt theo hướng đặt bằng hai cú bấm, vẫn giữ mặt liền với các mặt xung quanh.
+- `round_push_pull` Đẩy kéo bo tròn: Đẩy hay kéo một mặt cong mà vẫn giữ các mặt liền nhau, lấp khe ở các cạnh sắc bằng dải bo tròn.
+- `follow_push_pull` Đẩy kéo bám cạnh: Đẩy hay kéo mặt, các góc mặt trượt dọc cạnh kề để phần vuốt côn và độ dốc chạy tiếp.
+- `thicken` Làm dày: Làm dày mặt, kể cả mặt cong, thành group solid kín dày đều.
+- `random_push_pull` Đẩy kéo ngẫu nhiên: Đẩy hay kéo mỗi mặt đã chọn hay được bấm một khoảng ngẫu nhiên trong giới hạn đặt sẵn.
+- `roughen_faces` [vật] Làm nhám mặt: Làm nhám các mặt đã chọn bằng cách chia nhỏ rồi dời đỉnh ngẫu nhiên, xem trước rồi nhấn Enter.
+- `extrude_to_face` Đùn tới mặt: Đùn mặt tới khi gặp một mặt đích, kể cả mặt nghiêng.
+- `step_push_pull` Đẩy kéo bậc: Đẩy kéo các mặt theo thứ tự con trỏ đi qua, mỗi mặt xa hơn mặt trước một bước.
+- `divide_grid` Chia lưới: Chia mặt thành lưới theo cỡ ô hay số ô, cắt gọn theo viền mặt.
+- `quick_split` Tách nhanh: Tách mặt dạng vành và dạng dải thành các mảnh đều, xem trước ngay khi rê chuột.
+- `split_by_uv` Tách theo UV: Tách mặt được bấm, hay mọi mặt đã chọn cùng lúc, theo đường biên các ô texture thành gạch.
+- `split_by_material` Tách theo vật liệu: Tách group được bấm, hay mọi group đã chọn cùng lúc, thành các group riêng.
+- `triangulate` [mặt] Chia tam giác: Chia tam giác các mặt đã chọn, giữ vật liệu và texture.
+- `make_faces` Tạo mặt: Tạo mọi mặt có thể từ các cạnh đã chọn, bên trong group và component đã chọn ở mọi cấp lồng.
+- `create_boundary_face` Tạo mặt viền (nay là Fill Gap): Tạo mặt từ viền kín nhỏ nhất bao quanh điểm được bấm, kể cả chỗ các cạnh chồng nhau.
+- `flip_faces_out` Lật mặt ra ngoài: Lật mặt để mọi solid quay mặt trước ra ngoài, ở mọi cấp lồng.
+- `flip_back_faces` Lật mặt sau: Lật mọi mặt đang quay mặt sau về phía camera.
+- `purge_faces` Dọn mặt: Dọn mặt kẹt bên trong solid, mặt có viền hở và mặt rời trong một bước.
+- `delete_inner_faces` Xóa mặt trong: Xóa mặt kẹt bên trong solid, cùng các cạnh chỉ thuộc các mặt đó.
+- `delete_open_faces` Xóa mặt hở: Xóa mặt có viền hở, lặp lại tới khi chỉ còn các vỏ kín, cùng các cạnh chỉ thuộc các mặt đó.
+- `delete_stray_faces` Xóa mặt rời: Xóa mặt rời không chạm mặt nào khác, kèm cạnh của mặt đó.
+- `smooth` [vật] Làm mềm: Làm mềm cạnh có hai mặt gập không quá góc đã đặt và làm cứng cạnh gắt hơn, ở mọi cấp lồng.
+- `smooth_quads` [vật] Làm mềm tứ giác (nay là Quadrangulate): Làm mềm đường chéo của các cặp tam giác phẳng để lưới tam giác trông như tứ giác, xem trước.
+- `soften_coplanar` [vật] Làm mềm đồng phẳng: Làm mềm mọi cạnh cứng giữa hai mặt đồng phẳng ở mọi cấp lồng, để nguyên các cạnh khác.
+- `harden_borders` [vật] Làm cứng viền: Làm cứng mọi cạnh mềm giữa hai vật liệu khác nhau ở mọi cấp lồng, để nguyên các cạnh khác.
+- `project` [vật] Chiếu: Chiếu vùng chọn theo ba chế độ: Lên mặt phẳng chép vùng chọn lên mặt phẳng của mặt được bấm hay của 3 điểm, Lên bề mặt in cạnh lên mặt hay group được bấm, Thành 2D vẽ nét phẳng nhìn từ một hướng nhìn chuẩn.
+- `flatten` [vật] Ép phẳng: Ép phẳng vùng chọn về giá trị X, Y hay Z của điểm được bấm hay số gõ vào, rồi dựng lại mặt.
+- `reduce_model` Giảm lưới model (nay là Optimize Model): Giảm lưới các vật đã chọn trong khung xem trước 3D, mỗi vật một mức giảm.
+- `subdivide_mesh` [group] Chia nhỏ lưới: Chia nhỏ lưới tứ giác của các group đã chọn thành mặt cong mịn có nếp gấp sắc, xem trước.
+- `symmetry` [group] Đối xứng lưới: Giữ một nửa group hay component đã chọn rồi lật gương qua mặt phẳng X, Y hay Z, hàn đường nối.
+- `check_solid` Kiểm tra solid: Kiểm tra vì sao các group đã chọn không phải solid.
+- `relax_mesh` [vật] Làm đều lưới: Làm đều lưới đã chọn bằng cách dàn đều khoảng cách giữa các đỉnh, giữ nguyên viền, xem trước.
+- `smooth_mesh` [vật] Làm mượt lưới: Làm mượt chỗ gồ ghề, nhấp nhô của lưới đã chọn, giữ nguyên viền, xem trước rồi nhấn Enter.
+- `joint` Mối nối: Nối thanh bằng mối ghép xéo hay ghép đối đầu tại góc.
+- `split_into_bars` Tách thành thanh: Tách khung kín hay thanh gấp thành các thanh thẳng rời tại các góc.
+- `slice` Cắt lớp: Kẻ giao tuyến của một mặt phẳng lên các mặt, group và component, tách vật thành hai phần.
+- `slice_evenly` [vật] Cắt lớp đều: Cắt lớp các vật đã chọn thành các phần bằng nhau hay theo bước cố định.
+- `sculpt_mesh` Nặn lưới: Nặn lưới bằng cách kéo cọ trên mặt để đẩy, kéo, làm mượt, ép phẳng hay nắm kéo đỉnh.
+- `round_edges` Bo cạnh (nay là Round Corner): Bo hay vát cạnh solid, lấp góc giao 3 cạnh bằng mảng cong trơn khi bo.
+- `unroll_faces` [mặt] Trải phẳng mặt: Trải phẳng các mặt liền nhau, giữ đúng chiều dài cạnh.
+- `union` [group] Hợp khối: Hợp các solid thành một, gộp phần chồng nhau và dọn đường nối đồng phẳng, giữ vật liệu.
+- `subtract` Trừ khối: Trừ solid bằng một solid khác, solid cắt bị xóa và mặt ở vết cắt nhận vật liệu của nó.
+- `intersect` [2 vật] Giao khối: Giao các solid đã chọn, chỉ giữ phần thể tích chung của mọi solid.
+- `trim` Xén khối: Xén như lệnh Trừ khối nhưng giữ lại solid cắt.
+- `split_solids` Tách khối: Tách hai solid chồng nhau thành ba phần gồm solid đầu trừ solid sau.
+- `outer_shell` [group] Vỏ ngoài: Hợp các solid đã chọn, hay các solid lồng trong một vật.

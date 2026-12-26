@@ -29,7 +29,7 @@
 2. Component có nhiều bản: sửa bên trong là đổi mọi bản. Chỉ đổi một bản thì `make_unique` trước.
 3. Model có nhiều bản thể hiện cùng một món: sửa một bản thì đồng bộ các bản kia, rồi so lại số lượng, vị trí.
 4. Xoá phần tử cuối cùng trong nhóm thì nhóm cũng mất theo.
-5. Đối tượng tham số của plugin khác (Megasu có từ điển `PBFence`, ván của plugin tủ như ZSU): không push pull, scale, explode hay sửa bằng Ruby vì mất thông số. Nhờ người dùng sửa bằng chính plugin đó. Ctrl+Z có thể không bỏ được đối tượng Megasu.
+5. Đối tượng của plugin khác (Megasu có từ điển `PBFence`, ván ZSU): không push pull, scale, explode hay sửa hình bằng Ruby vì mất thông số. Đọc megasu hoặc zsu để biết cách sửa đúng.
 
 ## Kiểm trước khi báo xong
 1. `measure` với `chong`: các tấm chạm mặt nhau, không hở, không lấn.

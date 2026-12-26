@@ -16,14 +16,16 @@ Mặt đứng, ba mặt cắt A-A, B-B, C-C, mặt bằng, hai phối cảnh.
 2. Phối cảnh bỏ cánh nhìn từ phía ngược với phối cảnh chính, để thấy bên kia.
 3. Đồ rời (nệm, gối) ẩn ở mặt cắt A-A, C-C và phối cảnh bỏ cánh; hiện ở các hình còn lại.
 4. Chọn chỗ cắt sao cho ký hiệu cắt không đè chữ kích thước.
-5. Mặt cắt một màu xám bằng hatch gán cho từng group. Bản xuất bằng Ruby không có hatch: trang có hatch thì nhờ người dùng xuất từ cửa sổ LayOut.
+5. Mặt cắt một màu xám bằng hatch gán cho từng group, không gán cho mặt phẳng cắt (ra màu tối), không theo vật liệu (mỗi thứ một mẫu). Bản xuất bằng Ruby không có hatch: trang có hatch thì nhờ người dùng xuất từ cửa sổ LayOut.
 6. Mối ghép giữa các tấm hiện thành nét thừa trên mặt đứng thì đưa các cạnh đó vào tag ẩn nét có sẵn.
 
 ## Trên trang
 1. Lấy kiểu chữ, kích thước, ký hiệu cắt từ trang đã duyệt (`style`), chỉ rõ nhãn mẫu, đừng lấy nhãn đầu tiên trong file.
-2. Kích thước: tắt `auto_scale`, đặt `scale` theo tỉ lệ hình. Điểm đo lấy bằng `model_to_paper_point`.
+2. Kích thước: tắt `auto_scale`, đặt `scale` theo tỉ lệ hình, đường gióng hở 1 mm. Điểm đo lấy bằng `model_to_paper_point`.
 3. Tổng chuỗi kích thước bằng kích thước tổng và khớp model.
-4. Thay ảnh mặt bằng: cùng scene, cùng camera, cùng khung cũ. Lệch thì sửa ảnh, không dời nhãn.
+4. Thay ảnh mặt bằng: cùng scene, cùng camera, cùng tỉ lệ; đặt đúng khung vẽ (`drawing_bounds`) và khung cắt cũ, đúng thứ tự lớp. Lệch thì sửa ảnh, không dời nhãn. Món đổi chỗ thì soát từng chấm.
+5. Mã món có thể là chữ tự động: tìm bằng `display_text(trang)`, tìm bằng `plain_text` không thấy. Mã thêm bằng Ruby chưa có nền: đặt `solid_filled` màu trắng.
+6. Khung tên hiện tên file: chép bản nháp về đúng tên thì khung tên mới đúng.
 
 ## Soát trước khi báo xong
 Đúng file, đúng món; đợt đều, hậu kín, tấm không chồng; đủ bảy hình; chữ không đè; các trang khác y nguyên; mặt bằng tổng đúng mã món; nói rõ hình nào có hatch cần xuất tay.

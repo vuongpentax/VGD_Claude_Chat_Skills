@@ -1,0 +1,92 @@
+# Megasu: chọn, ẩn, khoá, tag, cắt dán
+> Dùng khi: cần mã lệnh Megasu để chọn theo điều kiện, ẩn hiện, cô lập, khoá, gán tag
+
+Đọc megasu trước để biết cách gọi. Ngoặc vuông là thứ phải chọn trước. Lọc và chọn bằng `run_ruby` hay `model_info` thường nhanh hơn; dùng bảng này khi người dùng hỏi nút, hoặc cần thao tác sâu trong nhóm lồng nhau.
+
+## Mã lệnh tab Select
+- `brush` Cọ chọn: Chọn mọi thứ con trỏ quét qua khi kéo, có thể lọc theo loại vật.
+- `nested` Vật lồng: Chọn mặt hoặc cạnh bấm trúng ở cấp lồng bất kỳ và mở ngữ cảnh chứa mặt hay cạnh đó.
+- `random` [2 vật] Ngẫu nhiên: Chọn ngẫu nhiên một tỉ lệ phần trăm của vùng chọn, xem trước rồi nhấn Enter.
+- `alternate` [2 vật] Xen kẽ: Chọn xen kẽ vật trong vùng chọn dọc theo phương dài nhất, xem trước rồi nhấn Enter.
+- `grow` [vật] Mở rộng: Mở rộng vùng chọn thêm mặt và cạnh kề bên, giữ trọn tứ giác.
+- `shrink` [vật] Thu hẹp: Thu hẹp vùng chọn bằng cách bỏ mặt và cạnh ở viền, giữ trọn tứ giác.
+- `edge_loop` Vòng cạnh: Chọn vòng cạnh trên lưới tứ giác đi qua cạnh bấm trúng.
+- `edge_ring` Dải cạnh: Chọn dải cạnh trên lưới tứ giác ngang qua cạnh bấm trúng.
+- `edge_chain` Chuỗi cạnh: Chọn chuỗi cạnh liền nhau từ cạnh bấm trúng tới chỗ rẽ nhánh hay chỗ gãy gắt kế tiếp.
+- `get_border` Lấy viền: Chọn viền của các mặt đang chọn, tức cạnh chỉ chạm một trong các mặt đó.
+- `get_inner` Lấy cạnh trong: Chỉ chọn cạnh chung của từ 2 mặt đang chọn trở lên.
+- `get_faces` Lấy mặt: Chọn mặt dính vào cạnh đang chọn.
+- `coplanar_faces` Mặt đồng phẳng: Chọn mặt cùng mặt phẳng với mặt đang chọn và nối liền qua cạnh chung.
+- `parallel_faces` Mặt song song: Chọn mọi mặt trong ngữ cảnh đang mở quay cùng hướng với mặt đang chọn.
+- `opposite_faces` Mặt ngược hướng: Chọn mọi mặt trong ngữ cảnh đang mở quay ngược hướng với mặt đang chọn.
+- `select_horizontal_edges` Cạnh ngang: Chọn cạnh ngang trong vùng chọn, hay trong ngữ cảnh đang mở khi chưa chọn gì.
+- `select_vertical_edges` Cạnh đứng: Chọn cạnh đứng trong vùng chọn, hay trong ngữ cảnh đang mở khi chưa chọn gì.
+- `select_sloped_edges` Cạnh nghiêng: Chọn cạnh nghiêng, kể cả cạnh chỉ hơi nghiêng.
+- `select_horizontal_faces` Mặt ngang: Chọn mặt ngang như sàn và trần trong vùng chọn, hay trong ngữ cảnh đang mở khi chưa chọn gì.
+- `select_vertical_faces` Mặt đứng: Chọn mặt đứng như tường trong vùng chọn, hay trong ngữ cảnh đang mở khi chưa chọn gì.
+- `select_sloped_faces` Mặt nghiêng: Chọn mặt nghiêng như mái trong vùng chọn, hay trong ngữ cảnh đang mở khi chưa chọn gì.
+- `selection_sets` Bộ chọn: Lưu vùng chọn vào model, tên lần lượt Bộ 1, Bộ 2.
+- `previous_selection` Trước: Khôi phục vùng chọn trước đó trong lịch sử vùng chọn.
+- `next_selection` Tiếp: Khôi phục vùng chọn kế tiếp trong lịch sử vùng chọn sau khi đã lùi lại.
+- `keep_only_edges` Chỉ giữ cạnh: Chỉ giữ cạnh trong vùng chọn hiện tại.
+- `keep_only_soft_edges` Chỉ giữ cạnh mềm: Chỉ giữ cạnh mềm trong vùng chọn hiện tại.
+- `keep_only_smooth_edges` Chỉ giữ cạnh mịn: Chỉ giữ cạnh mịn trong vùng chọn hiện tại.
+- `keep_only_curves` Chỉ giữ đường cong: Chỉ giữ cạnh thuộc đường cong như cung, đường tròn, nét vẽ tay, đường cong đã hàn.
+- `keep_only_polygons` Chỉ giữ đa giác: Chỉ giữ cạnh của đa giác vẽ bằng lệnh Đa giác, kín hay hở.
+- `keep_only_faces` Chỉ giữ mặt: Chỉ giữ mặt trong vùng chọn hiện tại.
+- `keep_only_soft_faces` Chỉ giữ mặt mềm: Chỉ giữ mặt có ít nhất một cạnh mềm.
+- `keep_only_smooth_faces` Chỉ giữ mặt mịn: Chỉ giữ mặt có ít nhất một cạnh mịn.
+- `keep_only_guides` Chỉ giữ đường dựng: Chỉ giữ đường dựng và điểm dựng trong vùng chọn hiện tại.
+- `keep_only_guide_lines` Chỉ giữ đường dựng thẳng: Chỉ giữ đường dựng thẳng trong vùng chọn hiện tại.
+- `keep_only_guide_points` Chỉ giữ điểm dựng: Chỉ giữ điểm dựng trong vùng chọn hiện tại.
+- `keep_only_containers` Chỉ giữ vật chứa: Chỉ giữ group và component trong vùng chọn hiện tại.
+- `keep_only_groups` Chỉ giữ group: Chỉ giữ group trong vùng chọn hiện tại.
+- `keep_only_components` Chỉ giữ component: Chỉ giữ bản sao component trong vùng chọn hiện tại.
+- `keep_only_dimensions` Chỉ giữ kích thước: Chỉ giữ kích thước trong vùng chọn hiện tại.
+- `keep_only_linear_dimensions` Chỉ giữ kích thước thẳng: Chỉ giữ kích thước thẳng trong vùng chọn hiện tại.
+- `keep_only_radial_dimensions` Chỉ giữ kích thước bán kính: Chỉ giữ kích thước bán kính và đường kính trong vùng chọn hiện tại.
+- `keep_only_text_labels` Chỉ giữ nhãn chữ: Chỉ giữ nhãn chữ trong vùng chọn hiện tại, cả chữ có dẫn lẫn chữ trên màn hình.
+- `keep_only_single_text` Chỉ giữ chữ đơn: Chỉ giữ chữ không có nét dẫn trong vùng chọn hiện tại.
+- `keep_only_leader_text` Chỉ giữ chữ có dẫn: Chỉ giữ chữ có nét dẫn trong vùng chọn hiện tại.
+- `keep_only_images` Chỉ giữ ảnh: Chỉ giữ ảnh trong vùng chọn hiện tại.
+- `keep_only_section_planes` Chỉ giữ mặt cắt: Chỉ giữ mặt cắt trong vùng chọn hiện tại.
+- `keep_only_hidden` Chỉ giữ vật ẩn: Chỉ giữ vật ẩn trong vùng chọn hiện tại.
+- `same_material` Cùng vật liệu: Chọn mọi mặt và vật dùng một trong các vật liệu của vùng chọn, tính cả hai phía của mặt.
+- `select_by_length` Chọn theo chiều dài: Chọn cạnh theo chiều dài ngay khi gõ giá trị, trong các cạnh đang chọn.
+- `same_shape` Cùng hình: Chọn mọi group và component có cùng hình học với vùng chọn, kể cả khi khác định nghĩa.
+- `same_name` Cùng tên: Chọn mọi group và component cùng tên với vật đang chọn hay với định nghĩa của vật đó.
+- `same_size` Cùng kích thước: Chọn mọi group và component có cùng kích thước thật với vùng chọn, bất kể góc xoay.
+- `select_by_area` Chọn theo diện tích: Chọn mặt theo diện tích ngay khi gõ giá trị, trong các mặt đang chọn.
+
+## Mã lệnh tab Edit
+- `repeat` Lặp lại: Lặp lại lệnh vừa dùng, kể cả công cụ gốc của SketchUp.
+- `cut_with_base_point` [vật] Cắt kèm điểm mốc: Cắt vùng chọn sau khi bấm một điểm mốc, để lệnh Dán đặt vật theo đúng điểm đó.
+- `copy_with_base_point` [vật] Chép kèm điểm mốc: Chép vùng chọn sau khi bấm một điểm mốc, để lệnh Dán đặt vật theo đúng điểm đó.
+- `paste` Dán: Dán bảng tạm.
+- `paste_as_group` Dán thành group: Dán bảng tạm thành một group, đặt theo điểm mốc nếu vừa Chép hay Cắt kèm điểm mốc.
+- `paste_as_component` Dán thành component: Dán bảng tạm thành một component, đặt theo điểm mốc nếu vừa Chép hay Cắt kèm điểm mốc.
+- `isolate` Cô lập: Bật tắt cô lập vùng chọn, ẩn mọi thứ khác ở mọi cấp lồng.
+- `ghost_objects` Ghost: Tô vật đang chọn bằng bản trong suốt của vật liệu gốc, chạy lần nữa để trả lại.
+- `invert_visibility` Đảo ẩn hiện: Đảo ẩn hiện trong ngữ cảnh đang mở, hiện vật đang ẩn và ẩn vật đang hiện.
+- `hide_overlap` Ẩn chỗ giáp: Ẩn cạnh và mặt ở chỗ group hoặc component chạm hay chồng lên nhau, để trông.
+- `hide_edges_deep` Ẩn cạnh sâu: Ẩn mọi cạnh trong vùng chọn ở mọi cấp lồng, giữ cạnh viền tới khi chạy lệnh lần nữa.
+- `hide_faces_deep` Ẩn mặt sâu: Ẩn mọi mặt trong vùng chọn ở mọi cấp lồng, cạnh vẫn hiện.
+- `unhide_deep` Hiện lại sâu: Hiện lại mọi vật đang ẩn trong vùng chọn hay cả model ở mọi cấp lồng.
+- `lock_all` Khóa tất cả: Khóa mọi group và component trong ngữ cảnh đang mở.
+- `lock_deep` Khóa sâu: Khóa mọi group và component trong vùng chọn hay cả model ở mọi cấp lồng.
+- `unlock_deep` Mở khóa sâu: Mở khóa mọi group và component đang khóa trong vùng chọn hay cả model ở mọi cấp lồng.
+- `freeze_selection` Đóng băng: Đóng băng vật đang chọn: vật vẫn hiện nhưng không chọn được.
+- `freeze_all` Đóng băng tất cả: Đóng băng mọi vật trong ngữ cảnh đang mở để vật vẫn hiện mà không chọn được.
+- `freeze_deep` Đóng băng sâu: Đóng băng mọi vật trong vùng chọn hay cả model ở mọi cấp lồng, cả bên trong group và component.
+- `unfreeze` Bỏ đóng băng: Tô sáng mọi vật đang đóng băng ở mọi cấp lồng, bấm một vật để bỏ đóng băng.
+- `unfreeze_all` Bỏ đóng băng tất cả: Bỏ đóng băng mọi vật đang đóng băng trong cả model.
+- `active_tag` Tag hiện hành: Thêm tag mới tên lần lượt Tag 1, Tag 2 rồi đặt làm tag hiện hành.
+- `isolate_tag` Cô lập tag: Ẩn mọi tag trừ tag hiện hành và Untagged, tắt thì trả lại ẩn hiện tag như cũ.
+- `tag` [vật] Gán tag: Gán tag hiện hành cho vật đang chọn.
+- `tag_deep` [vật] Gán tag sâu: Gán tag hiện hành cho mọi thứ trong vùng chọn ở mọi cấp lồng, kể cả mặt và cạnh.
+- `untag` [vật] Bỏ tag: Bỏ tag vật đang chọn, chuyển về Untagged.
+- `untag_deep` [vật] Bỏ tag sâu: Bỏ tag vùng chọn ở mọi cấp lồng, chuyển mọi thứ về Untagged.
+- `saved_axes` Trục đã lưu: Lưu trục vẽ hiện tại vào model, đặt tên lần lượt Trục 1, Trục 2.
+- `reset_axes` Đặt lại trục: Đặt lại trục vẽ về gốc tọa độ model và hướng mặc định.
+- `previous_axes` Trục trước: Lùi trục vẽ về trục dùng trước lần đổi gần nhất, mỗi lần bấm lùi một lần đổi.
+- `next_axes` Trục tiếp: Tiến trục vẽ tới lần đổi kế tiếp sau khi đã dùng lệnh Trục trước, mỗi lần bấm tiến một lần đổi.

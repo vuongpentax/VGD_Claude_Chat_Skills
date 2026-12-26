@@ -19,6 +19,18 @@ Nội dung...
 
 Dán được cả tệp SKILL.md có sẵn (có `description` ở đầu), nhưng chỉ lấy phần chữ.
 
+## Đang có những việc chi
+
+1. Dựng hình: `dung_hinh`, `cong_trinh`, `do_go`, `thiet_bi_dien`, `vat_lieu_scene`.
+2. Bản vẽ: `ho_so_do_go`, `lap_rap`, `layout`, `layout_thao_tac`.
+3. Chọn công cụ: `chon_lenh`.
+4. Megasu: `megasu` (luật và cách gọi, đọc trước), `megasu_quy_trinh`, `megasu_ten_moi`, và mã lệnh chia theo nhóm (`megasu_ve`, `megasu_sua`, `megasu_khoi`, `megasu_kien_truc`, `megasu_nhom_vat_lieu`, `megasu_chon`, `megasu_xem`, `megasu_do_ghi`).
+5. SketchUp: `sketchup`, `sketchup_ban_moi`. Đồ gỗ công nghiệp: `zsu`, `ksu`.
+
+Nguồn là thư mục `so-tay-mcp` ở nhánh `main` của repo VGD_Plugins, bản ngày 26/12/2026, viết gọn lại cho khung chat. Sổ tay đổi thì sửa tay việc tương ứng ở đây rồi tăng `phien_ban.txt`, hai bên không tự nối với nhau.
+
+Mỗi lần đọc, bot lấy 8.000 ký tự đầu, dài hơn thì đọc tiếp. Điều hay dùng để lên đầu, bảng dài để cuối hoặc tách việc riêng.
+
 ## Giới hạn
 
 1. Plugin chỉ tải `phien_ban.txt`, `chung.md` và các tệp `viec/*.md`. Tệp khác, thư mục con, ảnh, mã chạy đều bỏ qua.

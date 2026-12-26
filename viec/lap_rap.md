@@ -17,4 +17,6 @@
 2. Phụ kiện liên kết có trang hoặc hình riêng, đủ lớn: toàn cảnh, vị trí, cận cảnh hai nửa, lúc đẩy vào, lúc đã khớp. Nhìn hình phải biết nằm ở đâu, mấy cái, cách nhau bao nhiêu, nửa nào bắt vào đâu.
 3. Phụ kiện nhỏ tô một màu nổi, giống nhau ở mọi trang.
 
+Logo, hình minh hoạ: lấy từ tệp gốc người dùng gửi, không chụp màn hình; xem đúng ý nghĩa (chiều siết hay tháo) rồi mới dùng.
+
 Bản dịch cho người đọc: giữ nguyên số và ký hiệu, thêm bảng giải thích ký hiệu.

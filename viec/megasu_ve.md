@@ -1,0 +1,81 @@
+# Megasu: vẽ nét, khối cơ bản, mặt cong
+> Dùng khi: cần mã lệnh hoặc cách bấm lệnh vẽ nét, cung, khối tròn, ống, loft, màng của Megasu
+
+Đọc megasu trước để biết cách gọi. Ngoặc vuông là thứ phải chọn trước.
+
+## Cách bấm đáng nhớ
+- Normal Line là nét vuông góc tới cạnh, mặt. Vẽ nét thường dùng Polyline hoặc Line của SketchUp.
+- Bezier, Pipe, khối cơ bản: chuột phải sửa điểm hoặc chọn cỡ trước khi dựng. Bezier có thanh số đoạn.
+- Convert to Bezier đổi chuỗi cạnh có sẵn thành đường cong sửa được bằng Modify Curve.
+- Loft: chọn các tiết diện, xem trước bằng thanh trượt, Enter mới dựng. Patch cần khung cạnh. Sweep Rails tự lấy hai ray từ khung bốn đường.
+- Inflate có Edge Bulge cho mép tròn hay lõm; Tufted Inflate là kiểu chần nút, có Density.
+- Pipe: Tab đổi tiết diện tròn, chữ nhật, ống mềm.
+- Cloth Gravity (1.9.5) mô phỏng vải rơi trong cửa sổ riêng, chưa biết mã: người dùng bấm nút.
+- Khối kín trên mặt nghiêng: gõ chiều cao ra đúng phía từ bản 1.9.0.
+
+## Mã lệnh tab Draw
+- `normal_line` Đường pháp tuyến: Vẽ cạnh từ điểm bấm tới cạnh hay mặt dưới con trỏ, vuông góc với cạnh hay mặt đó.
+- `surfaces_line` Đường trên mặt: Vẽ đường bám theo mặt cong giữa 2 điểm bấm, chia các mặt bên dưới.
+- `smooth_freehand` Vẽ tay mượt: Vẽ tay một đường cong được làm mượt trong lúc kéo chuột, không còn răng cưa theo tay.
+- `surfaces_freehand` Vẽ tay trên mặt: Vẽ tay một nét bám theo mặt cong bằng cách kéo chuột.
+- `multiline` Đường song song: Vẽ cùng lúc nhiều đường song song qua các điểm bấm, nằm giữa đường bấm hay lệch về một bên.
+- `offset_line` Đường lệch: Vẽ một đường lệch đều vào trong hay ra ngoài đường đi qua các điểm bấm.
+- `polyline` Polyline: Vẽ polyline qua các điểm bấm theo mọi hướng trong không gian.
+- `surfaces_polyline` Polyline trên mặt: Vẽ polyline bám theo mặt cong, bấm từng điểm.
+- `circle_3_point` Đường tròn 3 điểm: Vẽ đường tròn kèm mặt qua 3 điểm bấm.
+- `ellipse` Elip: Vẽ elip kèm mặt từ tâm và 2 bán kính, hay nội tiếp một chữ nhật.
+- `surfaces_circle` Đường tròn trên mặt: Vẽ đường tròn bám theo mặt cong từ tâm và bán kính, hay qua 3 điểm.
+- `surfaces_ellipse` Elip trên mặt: Vẽ elip bám theo mặt cong, nội tiếp khung kéo trên mặt đó.
+- `surfaces_pie` Hình quạt trên mặt: Vẽ hình quạt trên mặt cong từ tâm, bán kính và góc quét đo dọc theo mặt, chia các mặt bên dưới.
+- `rounded_rectangle` Chữ nhật bo góc: Vẽ chữ nhật bo góc kèm mặt từ 2 góc hay từ tâm.
+- `surfaces_rectangle` Chữ nhật trên mặt: Vẽ chữ nhật quấn lên mặt cong, chia các mặt bên dưới.
+- `polygon_by_side` Đa giác theo cạnh: Vẽ đa giác đều từ một cạnh hay từ tâm.
+- `polygon_on_3_points` Đa giác 3 điểm: Vẽ đa giác trên mặt phẳng đi qua 3 điểm bấm, không cần có mặt sẵn.
+- `polygon_on_plane` Đa giác trên mặt phẳng: Vẽ đa giác, mọi điểm bấm luôn nằm trên mặt phẳng đặt theo một mặt hay 3 điểm.
+- `surfaces_polygon` Đa giác trên mặt: Vẽ đa giác đều bám theo mặt cong từ tâm và bán kính.
+- `spinner` Con quay: Vẽ con quay, hình sao, sao la bàn, hoa hay sao cong kèm mặt từ tâm và một đỉnh.
+- `woven_star` Sao đan: Vẽ sao từ các nét thẳng cắt nhau qua lòng sao, mỗi ô giữa các nét là một mặt, như sao năm cánh.
+- `catenary` Dây võng: Vẽ dây võng từ 2 điểm bấm và độ võng.
+- `surfaces_arc` Cung trên mặt: Vẽ cung bám theo mặt cong từ 2 điểm đầu mút và độ phồng, như Cung 2 điểm.
+- `helix` Xoắn ốc: Vẽ group xoắn ốc trụ hay côn từ tâm, bán kính đầu và chiều cao.
+- `helix_on_path` [cạnh] Xoắn ốc theo đường: Vẽ xoắn ốc quanh mỗi đường dẫn, gom thành một group.
+- `bezier` Bezier: Vẽ đường cong 3D mượt từ các điểm điều khiển: Bezier hút về phía các điểm.
+- `convert_to_bezier` [cạnh] Đổi thành Bezier: Đổi mỗi chuỗi cạnh nối liền, hở hay kín, thành một đường cong Bezier có tay nắm tiếp tuyến.
+- `modify_curve` Chỉnh đường cong: Chỉnh đường cong vẽ bằng Bezier: bấm đường cong rồi dời, thêm hay xóa điểm, hoặc nhấn Delete.
+- `surfaces_modify` Chỉnh trên mặt: Chỉnh đường vẽ trên mặt cong: rê chuột lên đường rồi kéo, thêm hay bớt điểm.
+- `patch` [cạnh] Vá mặt: Vá mặt bên trong 3 hay 4 đường cong nối nhau, trong mọi ô của mạng đường cong.
+- `loft` Loft: Dựng mặt loft qua các tiết diện, kể cả khi số đỉnh khác nhau.
+- `loft_along_path` [2 vật] Loft theo đường: Dựng loft giữa các tiết diện đặt dọc đường dẫn, chuyển dần từ tiết diện này sang tiết diện kế.
+- `sweep_rails` [cạnh] Quét theo ray: Quét một hay nhiều tiết diện giữa 2 đường ray, tiết diện giãn theo khoảng cách hai ray.
+- `rail_revolve` [cạnh] Xoay theo ray: Xoay một tiết diện quanh tâm của đường ray, tiết diện co giãn để đầu của nó chạy theo ray.
+- `inflate` Thổi phồng: Thổi phồng lưới hở hay các vòng cạnh kín như gối hơi; độ phồng âm thì hút lõm vào.
+- `tufted_inflate` Thổi phồng chần nút: Thổi phồng mặt phẳng giữa viền và các điểm ghim, như đệm chần nút hay vỏ mái trên cột.
+- `multi_inflate` Thổi phồng gợn sóng: Thổi phồng lưới hở hay vòng cạnh kín thành sóng.
+- `hedra_star` Đa diện sao: Vẽ group đa diện sao: sao nhỏ dựng trên khối mười hai mặt hay sao lớn dựng trên khối hai mươi mặt.
+- `teapot` Ấm trà: Vẽ ấm trà kinh điển thành group gồm thân, nắp, quai và vòi, từ chỗ đặt và bán kính.
+- `shader` Shader: Vẽ quả cầu thử gồm vỏ khoét, lõi và đế thành các group riêng, để kiểm vật liệu.
+- `cube` Hình lập phương: Vẽ group hình lập phương từ 2 góc và chiều cao.
+- `cube_3_point` Lập phương 3 điểm: Vẽ group hình lập phương từ 3 điểm đặt cạnh đáy và chiều sâu, rồi chiều cao.
+- `diagonal_cube` Lập phương đường chéo: Vẽ group hình lập phương từ 2 góc đối diện bấm trong không gian 3D.
+- `hedra_cube_octa` Lập phương bát diện: Vẽ group khối lập phương từ chỗ đặt hay tâm và bán kính.
+- `cylinder` Hình trụ: Vẽ group hình trụ từ tâm đáy, bán kính và chiều cao.
+- `tube` Trụ rỗng: Vẽ group trụ rỗng từ tâm đáy, bán kính ngoài, bán kính trong và chiều cao.
+- `capsule` Viên nang: Vẽ group viên nang hai đầu bán cầu từ tâm đáy, bán kính và chiều cao.
+- `tank` Bồn: Vẽ group bồn hình trụ có nắp vòm từ tâm đáy, bán kính, chiều cao và chiều cao nắp.
+- `spindle` Con suốt: Vẽ group con suốt hình trụ có nắp hình nón từ tâm đáy, bán kính, chiều cao và chiều cao nắp.
+- `polygon_prism` Lăng trụ đa giác: Vẽ group lăng trụ đa giác đều từ tâm đáy, bán kính và chiều cao, có thể bo cạnh bên.
+- `triangular_prism` Lăng trụ tam giác: Vẽ group lăng trụ tam giác từ 3 điểm đáy hay 3 chiều dài cạnh gõ vào, rồi chiều cao.
+- `sphere` Hình cầu: Vẽ group hình cầu từ chỗ đặt hay tâm và bán kính.
+- `dome` Vòm: Vẽ group nửa cầu đáy phẳng từ tâm đáy và bán kính.
+- `hedra_dodec_icos` Dodeca Icosa: Vẽ group khối mười hai mặt từ chỗ đặt hay tâm và bán kính.
+- `torus` Hình xuyến: Vẽ group hình xuyến từ tâm, bán kính vòng và bán kính ống.
+- `torus_knot` Nút xuyến: Vẽ group nút xuyến từ tâm, bán kính và bán kính ống.
+- `cone` Hình nón: Vẽ group hình nón từ tâm đáy, bán kính và chiều cao.
+- `pyramid` Hình chóp: Vẽ group hình chóp từ đáy chữ nhật đặt bằng 2 góc hay 3 điểm, rồi chiều cao.
+- `hedra_tetra` Tứ diện: Vẽ group tứ diện từ chỗ đặt hay tâm và bán kính.
+- `hedra_rhombic` Đa diện thoi: Vẽ group đa diện 12 hay 30 mặt hình thoi từ chỗ đặt hay tâm và bán kính.
+- `pipe` Ống: Vẽ ống tròn, chữ nhật hay ruột gà.
+- `pipe_along_path` Ống theo đường: Dựng ống tròn, chữ nhật hay ruột gà dọc theo cạnh hay đường cong được bấm.
+- `panels` Tấm: Biến mặt được bấm thành group tấm dựng từ phía mặt trước.
+- `frames` Khung: Dựng khung bên trong viền mặt được bấm, hoặc của mọi mặt đang chọn ở mọi cấp lồng.
+- `bars_from_edges` Thanh từ cạnh: Dựng một thanh trên mỗi cạnh được bấm hay đang chọn, ghép xéo hay xén ở chỗ nối.
