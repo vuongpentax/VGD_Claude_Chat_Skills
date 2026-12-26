@@ -1,6 +1,13 @@
 # Làm file LayOut bằng Ruby
 > Dùng khi: dựng, sửa, xuất trang LayOut, xuất PDF
 
+## Có công cụ thì dùng công cụ trước
+Khung chat có `layout_info` và `layout_edit` thì dùng hai công cụ đó cho file có sẵn: đọc trang, đổi kiểu kích thước, sửa hoặc dời nhãn, đổi scene và tỉ lệ khung, cập nhật hình theo model, xuất PDF. Chúng tự ghi ra bản mới _V2, _V3, file gốc giữ nguyên.
+- Đọc trang bằng `layout_info` để lấy mã đối tượng rồi mới sửa. File vừa đổi thì đọc lại.
+- Gom mọi chỗ sửa của một lần duyệt vào một lần gọi, để khỏi ra nhiều bản.
+- Xuất PDF bằng `pdf` của `layout_edit`: nét viền đã được lo sẵn, khỏi viết mã.
+Dàn trang mới, thêm trang, bảng, đường nét, hoặc bản khung chat cũ chưa có hai công cụ này: viết Ruby theo phần dưới.
+
 ## Trước khi làm
 1. Khung hình trong LayOut đọc file .skp đang nằm trên đĩa, không thấy phần chưa lưu. Model có thay đổi chưa lưu thì nhờ người dùng nhắn "lưu lại", đừng tự lưu.
 2. Người dùng phải đóng file .layout đó trong LayOut trước, không thì LayOut lưu đè mất phần vừa sửa. Nhắc trước khi sửa.

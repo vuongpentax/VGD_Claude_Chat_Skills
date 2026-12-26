@@ -2,10 +2,11 @@
 > Dùng khi: chưa rõ nên dựng bằng Ruby, Megasu, ZSU, KSU hay SketchUp, hoặc người dùng hỏi dùng lệnh nào
 
 ## Thứ tự chọn
-1. Đồ gỗ công nghiệp cần đem đi sản xuất: ZSU dựng ván, KSU xếp ván và xuất file máy. Ván ZSU không sửa bằng Megasu, SketchUp hay Ruby.
+1. Đồ gỗ công nghiệp cần đem đi sản xuất: ZSU dựng ván, KSU xếp ván và xuất file máy. Ván ZSU không sửa bằng Megasu, SketchUp, `modify` hay Ruby.
 2. Tường, cửa, sàn, cầu thang, mái, cột, dầm, phào, ốp lát: máy có Megasu thì ưu tiên Megasu, vì dựng xong còn sửa được thông số. Kiểm bằng `defined?(Megasu::Commands)`.
 3. Hộp, ván phác, lưới, mặt nền, chỗ cần số chắc, hoặc máy không có Megasu: `build`, rồi mới tới `run_ruby`.
-4. Lệnh gốc SketchUp: việc Megasu không có, chuẩn bị đầu vào, dọn và kiểm.
+4. Khoan, vát, bo, cộng trừ, dời, xoay món thường (không phải của Megasu, ZSU): có `modify` thì dùng trước, rồi mới tới Megasu hoặc Ruby.
+5. Lệnh gốc SketchUp: việc Megasu không có, chuẩn bị đầu vào, dọn và kiểm.
 
 Người dùng chỉ nhờ dựng nhanh để xem khối thì dùng `build` luôn, khỏi đi vòng.
 
@@ -43,4 +44,4 @@ Cột sau là việc cần đọc (`guide`) để biết cách dùng và mã l�
 | Ván, cánh, ngăn kéo, bản lề, liên kết, dán cạnh | dùng ZSU | không có | zsu |
 | Gắn nhãn, xếp ván, in tem, xuất DXF, NC | dùng KSU | không có | ksu |
 
-Bộ scene mặt bằng, trần, mặt đứng, phối cảnh thì gọi `make_scenes`. Bóc khối lượng thì `takeoff`. Soát lỗi thì `checkup`.
+Bộ scene mặt bằng, trần, mặt đứng, phối cảnh thì gọi `make_scenes`. Bóc khối lượng thì `takeoff`. Soát lỗi thì `checkup`. File LayOut có sẵn thì `layout_info`, `layout_edit` nếu có, xem việc layout.
